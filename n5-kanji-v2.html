@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>N5 কাঞ্জি — বাংলায় শিখি</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk41IEthbmppIOCmrOCmvuCmguCmsuCmvuCmr+CmvCIsCiAgInNob3J0X25hbWUiOiAiTjUg4KaV4Ka+4Kae4KeN4Kac4Ka/IiwKICAiZGVzY3JpcHRpb24iOiAiSkxQVCBONSDgppXgpr7gpp7gp43gppzgpr8g4Kas4Ka+4KaC4Kay4Ka+4Kav4Ka8IOCmtuCmv+CmluCngeCmqCIsCiAgInN0YXJ0X3VybCI6ICIuL2luZGV4Lmh0bWwiLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxYTFhMmUiLAogICJ0aGVtZV9jb2xvciI6ICIjMWExYTJlIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJpY29uLTE5Mi5wbmciLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiaWNvbi01MTIucG5nIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLAogICAgICAicHVycG9zZSI6ICJhbnkgbWFza2FibGUiCiAgICB9CiAgXQp9Cg==">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="N5 কাঞ্জি">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;700;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#f4f6fb;
+  --card:#fff;
+  --ink:#1a1a2e;
+  --red:#c0392b;
+  --blue:#1d4e89;
+  --blue2:#2563b0;
+  --blue-light:#e8f0fb;
+  --green:#1a6b3a;
+  --green-light:#d4edda;
+  --gold:#b8860b;
+  --muted:#6c757d;
+  --border:#dde3ef;
+  --shadow:0 2px 14px rgba(26,26,46,.10);
+  --r:14px;
+}
+body{font-family:'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* ══ HEADER ══ */
+.header{
+  background:linear-gradient(135deg,#1a1a2e 0%,#1d4e89 100%);
+  color:#fff;padding:1.1rem 1rem .9rem;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.header-left h1{font-size:1.15rem;font-weight:700;letter-spacing:.3px;}
+.header-left p{font-size:.7rem;opacity:.65;margin-top:.1rem;}
+.header-right{display:flex;gap:.5rem;align-items:center;}
+.install-btn{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:8px;padding:.35rem .7rem;font-size:.72rem;
+  cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;
+  display:flex;align-items:center;gap:.3rem;
+}
+.install-btn:hover{background:rgba(255,255,255,.25);}
+
+/* ══ MODE NAV ══ */
+.mode-nav{
+  background:#fff;border-bottom:2px solid var(--border);
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  position:sticky;top:60px;z-index:190;
+}
+.mode-nav::-webkit-scrollbar{display:none;}
+.mnav{
+  flex:1;min-width:70px;padding:.6rem .3rem .5rem;
+  border:none;background:none;cursor:pointer;
+  font-family:'Noto Sans Bengali',sans-serif;
+  font-size:.68rem;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  border-bottom:3px solid transparent;transition:all .18s;white-space:nowrap;
+}
+.mnav .mico{font-size:1.2rem;}
+.mnav.on{color:var(--blue2);border-bottom-color:var(--blue2);font-weight:600;}
+
+/* ══ SEARCH + FILTER ══ */
+.controls{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:.6rem .9rem;display:flex;gap:.5rem;align-items:center;
+}
+.sbox{position:relative;flex:1;}
+.sbox input{
+  width:100%;padding:.5rem .9rem .5rem 2rem;
+  border:1.5px solid var(--border);border-radius:8px;
+  font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;
+  outline:none;background:var(--bg);transition:border-color .2s;
+}
+.sbox input:focus{border-color:var(--blue2);}
+.sbox::before{content:'🔍';position:absolute;left:.55rem;top:50%;transform:translateY(-50%);font-size:.8rem;pointer-events:none;}
+.filter-btn{
+  background:var(--bg);border:1.5px solid var(--border);border-radius:8px;
+  padding:.45rem .7rem;font-size:.78rem;cursor:pointer;color:var(--muted);
+  white-space:nowrap;font-family:'Noto Sans Bengali',sans-serif;
+}
+.filter-btn.on{background:var(--blue2);border-color:var(--blue2);color:#fff;}
+
+/* filter drawer */
+.filter-drawer{
+  background:#fff;border-bottom:2px solid var(--border);
+  padding:.6rem .9rem;display:none;flex-wrap:wrap;gap:.4rem;
+}
+.filter-drawer.open{display:flex;}
+.ftab{
+  padding:.28rem .75rem;border:1.5px solid var(--border);border-radius:16px;
+  background:#fff;cursor:pointer;font-size:.75rem;
+  font-family:'Noto Sans Bengali',sans-serif;color:var(--muted);transition:all .18s;
+}
+.ftab.on{background:var(--red);border-color:var(--red);color:#fff;}
+
+/* radical ribbon */
+.rad-ribbon{
+  background:#fafaf7;border-bottom:1px solid var(--border);
+  padding:.5rem .9rem;overflow-x:auto;scrollbar-width:none;
+  display:flex;gap:.4rem;align-items:center;
+}
+.rad-ribbon::-webkit-scrollbar{display:none;}
+.rl{font-size:.65rem;color:var(--muted);white-space:nowrap;margin-right:.2rem;flex-shrink:0;}
+.rtab{
+  white-space:nowrap;padding:.25rem .7rem;border:1.5px solid var(--border);
+  border-radius:14px;background:#fff;cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;font-size:.78rem;color:var(--ink);
+  flex-shrink:0;transition:all .18s;display:flex;align-items:center;gap:.25rem;
+}
+.rtab small{font-family:'Noto Sans Bengali',sans-serif;font-size:.6rem;color:var(--muted);}
+.rtab.on{background:var(--red);border-color:var(--red);color:#fff;}
+.rtab.on small{color:rgba(255,255,255,.8);}
+
+/* stats */
+.stats{display:flex;gap:1.5rem;justify-content:center;padding:.6rem;background:#fff;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.st{text-align:center;}
+.st-n{font-size:1.2rem;font-weight:700;color:var(--blue2);}
+.st-l{font-size:.65rem;color:var(--muted);}
+
+/* ══ RADICAL MODE ══ */
+#radical-view{padding:.9rem;}
+.rad-section{margin-bottom:1.4rem;}
+.rad-header{
+  display:flex;align-items:center;gap:.7rem;
+  background:#fff;border-radius:10px;
+  padding:.65rem .9rem;margin-bottom:.6rem;
+  box-shadow:var(--shadow);cursor:pointer;
+  border-left:4px solid var(--red);
+}
+.rad-icon{font-family:'Noto Sans JP',sans-serif;font-size:2rem;font-weight:700;line-height:1;}
+.rad-info{flex:1;}
+.rad-title{font-size:.9rem;font-weight:700;font-family:'Noto Sans JP',sans-serif;}
+.rad-sub{font-size:.72rem;color:var(--muted);margin-top:.1rem;}
+.rad-count{font-size:.7rem;background:var(--blue-light);color:var(--blue);border-radius:10px;padding:.2rem .55rem;}
+.rad-chevron{font-size:.8rem;color:var(--muted);transition:transform .25s;}
+.rad-header.open .rad-chevron{transform:rotate(90deg);}
+.rad-cards{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:.6rem;display:none;
+}
+.rad-cards.open{display:grid;}
+
+/* small cards inside radical groups */
+.rcard{
+  background:#fff;border-radius:10px;padding:.7rem .6rem;
+  box-shadow:0 1px 6px rgba(0,0,0,.07);border:1.5px solid var(--border);
+  cursor:pointer;text-align:center;transition:all .2s;
+  position:relative;overflow:hidden;
+}
+.rcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.rcard .rc-rad{
+  font-size:.6rem;font-family:'Noto Sans JP',sans-serif;
+  background:var(--red);color:#fff;border-radius:4px;
+  padding:.1rem .35rem;display:inline-block;margin-bottom:.3rem;
+}
+.rcard .rc-k{font-family:'Noto Sans JP',sans-serif;font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1;}
+.rcard .rc-r{font-family:'Noto Sans JP',sans-serif;font-size:.65rem;color:var(--muted);margin:.2rem 0;}
+.rcard .rc-bn{font-size:.78rem;font-weight:600;}
+.rcard .rc-uc{font-size:.65rem;color:var(--red);font-weight:600;}
+.rcard .rc-story{
+  font-size:.62rem;color:var(--muted);margin-top:.3rem;
+  line-height:1.4;font-style:italic;
+  background:#fafaf7;border-radius:6px;padding:.3rem .4rem;text-align:left;
+}
+
+/* ══ FLASHCARD MODE ══ */
+#flash-view{
+  display:none;
+  padding:.9rem;
+  display:none;
+  grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:.8rem;
+}
+.fcw{perspective:900px;}
+.fcard{
+  height:180px;transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative;
+}
+.fcard.flipped{transform:rotateY(180deg);}
+.ff,.fb{
+  position:absolute;width:100%;height:100%;border-radius:var(--r);
+  backface-visibility:hidden;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:.8rem;
+  box-shadow:var(--shadow);
+}
+.ff{background:#fff;border:1.5px solid var(--border);}
+.fb{background:linear-gradient(135deg,#1a1a2e,#1d4e89);color:#fff;transform:rotateY(180deg);}
+.ff-top{position:absolute;top:.4rem;left:0;right:0;display:flex;justify-content:space-between;padding:0 .5rem;}
+.rad-pip{font-family:'Noto Sans JP',sans-serif;font-size:.65rem;background:var(--red);color:#fff;border-radius:4px;padding:.1rem .35rem;font-weight:700;}
+.cat-pip{font-size:.58rem;background:var(--blue-light);color:var(--blue);border-radius:4px;padding:.1rem .35rem;}
+.fk{font-family:'Noto Sans JP',sans-serif;font-size:3.2rem;font-weight:700;color:var(--ink);line-height:1;}
+.fr{font-family:'Noto Sans JP',sans-serif;font-size:.68rem;color:var(--muted);margin-top:.2rem;}
+.fhint{font-size:.6rem;color:#bbb;margin-top:.3rem;}
+.fb-k{font-family:'Noto Sans JP',sans-serif;font-size:2rem;font-weight:700;opacity:.9;margin-bottom:.25rem;}
+.fb-r{font-family:'Noto Sans JP',sans-serif;font-size:.72rem;opacity:.7;margin-bottom:.2rem;}
+.fb-bn{font-size:1rem;font-weight:700;text-align:center;margin-bottom:.2rem;}
+.fb-uc{font-size:.72rem;color:#f9c74f;margin-bottom:.2rem;}
+.fb-st{font-size:.63rem;opacity:.7;text-align:center;line-height:1.4;font-style:italic;border-top:1px solid rgba(255,255,255,.15);padding-top:.3rem;margin-top:.1rem;}
+
+/* ══ LIST MODE ══ */
+#list-view{display:none;padding:.9rem;max-width:900px;margin:0 auto;}
+.lgroup{margin-bottom:1.3rem;}
+.lgh{
+  display:flex;align-items:center;gap:.6rem;
+  padding-bottom:.4rem;margin-bottom:.5rem;
+  border-bottom:2px solid var(--border);
+}
+.lgh-rad{font-family:'Noto Sans JP',sans-serif;font-size:1.6rem;font-weight:700;}
+.lgh-info{flex:1;}
+.lgh-n{font-size:.85rem;font-weight:700;}
+.lgh-bn{font-size:.7rem;color:var(--muted);}
+.lgh-cnt{font-size:.65rem;background:var(--blue-light);color:var(--blue);border-radius:10px;padding:.2rem .5rem;}
+.lrow{
+  background:#fff;border-radius:8px;
+  display:grid;grid-template-columns:2rem 2.8rem 1fr 1fr 1fr;
+  align-items:center;gap:.6rem;padding:.5rem .8rem;
+  margin-bottom:.3rem;box-shadow:0 1px 4px rgba(0,0,0,.06);
+  border-left:3px solid var(--red);transition:transform .15s;
+}
+.lrow:hover{transform:translateX(3px);}
+.lnum{font-size:.62rem;color:var(--muted);}
+.lk{font-family:'Noto Sans JP',sans-serif;font-size:1.5rem;font-weight:700;}
+.lr2{font-family:'Noto Sans JP',sans-serif;font-size:.72rem;color:var(--muted);}
+.lbn{font-size:.78rem;font-weight:600;}
+.luc{font-size:.7rem;color:var(--red);font-weight:600;}
+
+/* ══ QUIZ MODE ══ */
+#quiz-view{display:none;flex-direction:column;align-items:center;padding:1rem .9rem 2rem;gap:.8rem;max-width:420px;margin:0 auto;}
+.q-score{font-size:.82rem;color:var(--muted);text-align:center;}
+.q-score b{color:var(--blue2);font-size:.95rem;}
+.q-type-row{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;}
+.qtbtn{padding:.3rem .75rem;border:1.5px solid var(--border);border-radius:16px;background:#fff;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;font-size:.72rem;color:var(--muted);}
+.qtbtn.on{background:var(--blue2);border-color:var(--blue2);color:#fff;}
+.qcard{width:100%;background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(26,26,46,.13);padding:1.8rem 1.4rem;text-align:center;}
+.qk{font-family:'Noto Sans JP',sans-serif;font-size:5rem;font-weight:900;color:var(--ink);line-height:1;}
+.qhint{font-size:.75rem;color:var(--red);margin:.3rem 0 .5rem;font-family:'Noto Sans JP',sans-serif;}
+.qprompt{font-size:.82rem;color:var(--muted);margin-bottom:1.1rem;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.qopt{
+  padding:.7rem .4rem;border:2px solid var(--border);border-radius:9px;
+  background:#fff;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;
+  font-size:.82rem;font-weight:600;transition:all .18s;
+}
+.qopt:hover{border-color:var(--blue2);background:var(--blue-light);}
+.qopt.correct{background:var(--green-light);border-color:#28a745;color:var(--green);}
+.qopt.wrong{background:#fde8e8;border-color:var(--red);color:var(--red);}
+.qnext{padding:.6rem 1.8rem;background:var(--ink);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;font-weight:600;display:none;}
+.qnext:hover{background:var(--blue2);}
+.qprogress{width:100%;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.qprogress-fill{height:100%;background:var(--blue2);transition:width .3s;}
+
+/* ══ WRITE MODE ══ */
+#write-view{display:none;flex-direction:column;align-items:center;padding:1rem .9rem 2rem;gap:.9rem;max-width:420px;margin:0 auto;}
+.write-selector{width:100%;background:#fff;border-radius:12px;padding:.8rem;box-shadow:var(--shadow);}
+.ws-label{font-size:.78rem;color:var(--muted);margin-bottom:.5rem;}
+.ws-scroll{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:none;}
+.ws-scroll::-webkit-scrollbar{display:none;}
+.wk-chip{
+  flex-shrink:0;font-family:'Noto Sans JP',sans-serif;font-size:1.2rem;
+  padding:.35rem .55rem;border:2px solid var(--border);border-radius:8px;
+  cursor:pointer;background:#fff;transition:all .18s;
+}
+.wk-chip.on{border-color:var(--red);background:#fde8e8;}
+.write-card{width:100%;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(26,26,46,.12);padding:1.2rem;}
+.wc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem;}
+.wc-kanji{font-family:'Noto Sans JP',sans-serif;font-size:3.5rem;font-weight:700;color:var(--ink);line-height:1;}
+.wc-info{text-align:right;}
+.wc-reading{font-family:'Noto Sans JP',sans-serif;font-size:.85rem;color:var(--muted);}
+.wc-bn{font-size:.9rem;font-weight:700;margin-top:.2rem;}
+.wc-uc{font-size:.78rem;color:var(--red);font-weight:600;}
+.wc-story{font-size:.73rem;color:var(--muted);font-style:italic;background:#fafaf7;border-radius:8px;padding:.5rem .7rem;margin-bottom:.8rem;line-height:1.5;}
+.canvas-wrap{position:relative;width:100%;padding-bottom:100%;border-radius:12px;overflow:hidden;border:2px solid var(--border);background:#fafaf7;}
+.canvas-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%;}
+.guide-kanji{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans JP',sans-serif;font-size:6rem;font-weight:700;
+  color:rgba(220,220,230,.35);pointer-events:none;user-select:none;
+  z-index:0;
+}
+.write-btns{display:flex;gap:.5rem;width:100%;flex-wrap:wrap;}
+.wbtn{
+  flex:1;padding:.55rem;border:none;border-radius:8px;cursor:pointer;
+  font-family:'Noto Sans Bengali',sans-serif;font-size:.78rem;font-weight:600;
+}
+.wbtn-clear{background:#fde8e8;color:var(--red);}
+.wbtn-guide{background:var(--blue-light);color:var(--blue2);}
+.wbtn-next{background:var(--ink);color:#fff;}
+.stroke-info{font-size:.72rem;color:var(--muted);text-align:center;}
+/* stroke order reference */
+.stroke-order-ref{
+  background:#fff;border-radius:12px;padding:.8rem;
+  box-shadow:var(--shadow);width:100%;
+}
+.sor-title{font-size:.8rem;font-weight:700;margin-bottom:.5rem;color:var(--ink);}
+.sor-steps{display:flex;gap:.4rem;flex-wrap:wrap;}
+.sor-step{
+  width:48px;height:48px;border:1.5px solid var(--border);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans JP',sans-serif;font-size:1.6rem;position:relative;
+  background:#fff;
+}
+.sor-step .sn{
+  position:absolute;top:1px;left:3px;font-size:.5rem;font-family:'Noto Sans Bengali',sans-serif;
+  color:var(--red);font-weight:700;
+}
+
+.empty{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem;}
+
+/* ══ TOAST ══ */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1a1a2e;color:#fff;padding:.6rem 1.2rem;border-radius:20px;
+  font-size:.8rem;z-index:999;transition:transform .3s;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+footer{text-align:center;padding:1.2rem;font-size:.7rem;color:var(--muted);border-top:1px solid var(--border);}
+
+@media(max-width:400px){
+  #flash-view{grid-template-columns:repeat(2,1fr);gap:.55rem;padding:.6rem;}
+  .fcard{height:165px;} .fk{font-size:2.8rem;}
+  .lrow{grid-template-columns:1.5rem 2.2rem 1fr 1fr;} .luc{display:none;}
+}
+</style>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAABiUlEQVR42u3TMQ0AAAgEMXS8CPy7AxNsdKiBS66SHviqRMAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwAAYQAQOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAYAAwABgADAAGAAOAAcAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAbAACJgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAMAAYAA4ABwABgADAAGAAuLTzDm5t9ljBHAAAAAElFTkSuQmCC">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>📖 N5 কাঞ্জি</h1>
+    <p>বাংলায় জাপানি শিখি • ১৬৬ কাঞ্জি</p>
+  </div>
+  <div class="header-right">
+    <button class="install-btn" id="installBtn" style="display:none" onclick="installApp()">
+      📲 ইনস্টল
+    </button>
+  </div>
+</div>
+
+<!-- MODE NAV -->
+<div class="mode-nav">
+  <button class="mnav on" onclick="setMode('radical',this)"><span class="mico">🗂️</span>Radical</button>
+  <button class="mnav" onclick="setMode('flash',this)"><span class="mico">🃏</span>ফ্ল্যাশকার্ড</button>
+  <button class="mnav" onclick="setMode('list',this)"><span class="mico">📋</span>তালিকা</button>
+  <button class="mnav" onclick="setMode('quiz',this)"><span class="mico">🎯</span>কুইজ</button>
+  <button class="mnav" onclick="setMode('write',this)"><span class="mico">✍️</span>লিখি</button>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="sbox"><input type="text" id="search" placeholder="কাঞ্জি, পড়া বা বাংলা অর্থ..."></div>
+  <button class="filter-btn" id="filterToggle" onclick="toggleFilter()">⚙️ ফিল্টার</button>
+</div>
+
+<!-- FILTER DRAWER -->
+<div class="filter-drawer" id="filterDrawer">
+  <button class="ftab on" onclick="setCat('all',this)">সব</button>
+  <button class="ftab" onclick="setCat('nature',this)">🌿 প্রকৃতি</button>
+  <button class="ftab" onclick="setCat('number',this)">🔢 সংখ্যা</button>
+  <button class="ftab" onclick="setCat('direction',this)">🧭 দিক/স্থান</button>
+  <button class="ftab" onclick="setCat('body',this)">🫀 শরীর</button>
+  <button class="ftab" onclick="setCat('people',this)">👨‍👩‍👧 মানুষ/পরিবার</button>
+  <button class="ftab" onclick="setCat('time',this)">⏰ সময়</button>
+  <button class="ftab" onclick="setCat('color',this)">🎨 রঙ/বিশেষণ</button>
+  <button class="ftab" onclick="setCat('verb',this)">⚡ ক্রিয়া</button>
+  <button class="ftab" onclick="setCat('compound',this)">🔗 যৌগিক</button>
+</div>
+
+<!-- RADICAL RIBBON (hidden in write/quiz) -->
+<div class="rad-ribbon" id="radRibbon">
+  <span class="rl">部首:</span>
+  <button class="rtab on" onclick="setRad('all',this)">সব</button>
+</div>
+
+<!-- STATS -->
+<div class="stats" id="statsBar">
+  <div class="st"><div class="st-n" id="stShown">166</div><div class="st-l">দেখানো</div></div>
+  <div class="st"><div class="st-n" id="stGroups">30</div><div class="st-l">Radical গ্রুপ</div></div>
+  <div class="st"><div class="st-n" id="stScore">0</div><div class="st-l">কুইজ সঠিক</div></div>
+</div>
+
+<!-- VIEWS -->
+<div id="radical-view"></div>
+<div id="flash-view" style="display:none;"></div>
+<div id="list-view" style="display:none;"></div>
+<div id="quiz-view" style="display:none;"></div>
+<div id="write-view" style="display:none;"></div>
+
+<footer>তৈরি করেছেন Nafizul Islam Bhuiyan • JLPT N5 কাঞ্জি বাংলায়</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════
+// DATA
+// ══════════════════════════════
+const RAD_META = {
+  '山':{name:'さん',bn:'পাহাড়',color:'#8B4513'},
+  '川':{name:'かわ',bn:'নদী',color:'#1565C0'},
+  '日':{name:'にち',bn:'সূর্য/দিন',color:'#E65100'},
+  '月':{name:'つき',bn:'চাঁদ',color:'#4527A0'},
+  '水':{name:'みず',bn:'পানি',color:'#0277BD'},
+  '火':{name:'ひ',bn:'আগুন',color:'#C62828'},
+  '木':{name:'き',bn:'গাছ',color:'#2E7D32'},
+  '金':{name:'きん',bn:'ধাতু/স্বর্ণ',color:'#F57F17'},
+  '土':{name:'つち',bn:'মাটি',color:'#795548'},
+  '人':{name:'ひと',bn:'মানুষ',color:'#006064'},
+  '口':{name:'くち',bn:'মুখ',color:'#AD1457'},
+  '手':{name:'て',bn:'হাত',color:'#4A148C'},
+  '目':{name:'め',bn:'চোখ',color:'#1B5E20'},
+  '足':{name:'あし',bn:'পা',color:'#BF360C'},
+  '耳':{name:'みみ',bn:'কান',color:'#880E4F'},
+  '大':{name:'だい',bn:'বড়',color:'#1A237E'},
+  '女':{name:'おんな',bn:'নারী',color:'#880E4F'},
+  '子':{name:'こ',bn:'শিশু',color:'#006064'},
+  '力':{name:'ちから',bn:'শক্তি',color:'#37474F'},
+  '言':{name:'ごん',bn:'কথা',color:'#4E342E'},
+  '門':{name:'もん',bn:'দরজা',color:'#827717'},
+  '車':{name:'くるま',bn:'চাকা/গাড়ি',color:'#37474F'},
+  '馬':{name:'うま',bn:'ঘোড়া',color:'#4E342E'},
+  '魚':{name:'さかな',bn:'মাছ',color:'#006064'},
+  '雨':{name:'あめ',bn:'বৃষ্টি',color:'#1565C0'},
+  '食':{name:'しょく',bn:'খাদ্য',color:'#E65100'},
+  '白':{name:'しろ',bn:'সাদা',color:'#546E7A'},
+  '田':{name:'た',bn:'ধানক্ষেত',color:'#558B2F'},
+  '一':{name:'いち',bn:'এক',color:'#455A64'},
+  '广':{name:'まだれ',bn:'ছাদ',color:'#6D4C41'},
+};
+
+const KD = [
+  // ─ 山
+  {n:1,k:'山',r:'やま',uc:'ইয়ামা',bn:'পাহাড়',rad:'山',cat:'nature',story:'তিনটি চূড়া = পাহাড়। মাঝের রেখা সবচেয়ে উঁচু।'},
+  // ─ 川/水
+  {n:2,k:'川',r:'かわ',uc:'কাওয়া',bn:'নদী',rad:'川',cat:'nature',story:'তিনটি উল্লম্ব রেখা = পানির প্রবাহ = নদী।'},
+  {n:6,k:'水',r:'みず',uc:'মিজু',bn:'পানি',rad:'水',cat:'nature',story:'বাঁদিকে একটা ফোঁটা পড়ছে = পানি।'},
+  {n:111,k:'雨',r:'あめ',uc:'আমে',bn:'বৃষ্টি',rad:'雨',cat:'nature',story:'উপরে মেঘ, নিচে বৃষ্টির ফোঁটা।'},
+  {n:107,k:'空',r:'そら',uc:'সোরা',bn:'আকাশ',rad:'山',cat:'nature',story:'শূন্যতা + কাজ = আকাশের বিশালতা।'},
+  {n:105,k:'花',r:'はな',uc:'হানা',bn:'ফুল',rad:'木',cat:'nature',story:'ঘাস/উদ্ভিদ + পরিবর্তন = ফুল ফোটে।'},
+  {n:114,k:'魚',r:'さかな',uc:'সাকানা',bn:'মাছ',rad:'魚',cat:'nature',story:'মাছের আকার — মাথা + পেট + লেজ।'},
+  {n:65,k:'馬',r:'うま',uc:'উমা',bn:'ঘোড়া',rad:'馬',cat:'nature',story:'চার পা + মাথা + লেজ = ঘোড়া।'},
+  {n:66,k:'牛',r:'うし',uc:'উশি',bn:'গরু',rad:'牛',cat:'nature',story:'উপরে শিং = গরু।'},
+  {n:67,k:'犬',r:'いぬ',uc:'ইনু',bn:'কুকুর',rad:'大',cat:'nature',story:'大 (বড়) + একটি বিন্দু = কুকুর।'},
+  // ─ 火
+  {n:7,k:'火',r:'か・ひ',uc:'কা/হি',bn:'আগুন',rad:'火',cat:'nature',story:'নিচের দুই পা = আগুনের শিখা উপরে উঠছে।'},
+  // ─ 木
+  {n:8,k:'木',r:'き',uc:'কি',bn:'গাছ',rad:'木',cat:'nature',story:'উপরে ডালপালা, নিচে শিকড় = গাছ।'},
+  {n:58,k:'本',r:'ほん',uc:'হোন',bn:'বই/মূল',rad:'木',cat:'compound',story:'গাছের নিচে একটা রেখা = শিকড় = মূল = বই।'},
+  {n:75,k:'新',r:'あたらしい',uc:'আতারাশি',bn:'নতুন',rad:'木',cat:'color',story:'গাছ + কুড়াল = নতুন কাটা গাছ।'},
+  {n:96,k:'休',r:'やすみます',uc:'ইয়াসুমিমাস',bn:'বিশ্রাম',rad:'木',cat:'verb',story:'人 (মানুষ) + 木 (গাছ) = গাছের নিচে বিশ্রাম।'},
+  // ─ 日
+  {n:4,k:'日',r:'ひ・にち',uc:'হি/নিচি',bn:'দিন/তারিখ',rad:'日',cat:'time',story:'চারকোণা সূর্য। ভেতরে একটা রেখা = সূর্যের আলো।'},
+  {n:25,k:'年',r:'ねん',uc:'নেন',bn:'বছর',rad:'日',cat:'time',story:'এক বছরে সূর্য একবার ঘোরে।'},
+  {n:97,k:'時',r:'じ・とき',uc:'জি/তোকি',bn:'সময়/ঘণ্টা',rad:'日',cat:'time',story:'日 (দিন) + 寺 (মন্দির) = মন্দিরের ঘড়ি।'},
+  {n:126,k:'今日',r:'きょう',uc:'ক্যো',bn:'আজ',rad:'日',cat:'time',story:'今 (এখন) + 日 (দিন) = আজকের দিন।'},
+  {n:129,k:'朝',r:'あさ',uc:'আসা',bn:'সকাল',rad:'日',cat:'time',story:'সূর্য সবে উঠছে — সকাল।'},
+  {n:149,k:'昼',r:'ひる',uc:'হিরু',bn:'দুপুর',rad:'日',cat:'time',story:'সূর্য মাথার উপরে — দুপুর।'},
+  {n:73,k:'早',r:'はやい',uc:'হায়াই',bn:'দ্রুত/ভোরে',rad:'日',cat:'color',story:'日 (সূর্য) নিচে十 = ভোরের সূর্য = তাড়াতাড়ি।'},
+  {n:41,k:'夏',r:'なつ',uc:'নাৎসু',bn:'গ্রীষ্মকাল',rad:'日',cat:'time',story:'সূর্য উপরে → গরম গ্রীষ্ম।'},
+  {n:42,k:'春',r:'はる',uc:'হারু',bn:'বসন্তকাল',rad:'日',cat:'time',story:'নিচে সূর্য, উপরে গাছপালা → বসন্ত।'},
+  {n:43,k:'冬',r:'ふゆ',uc:'ফুয়ু',bn:'শীতকাল',rad:'日',cat:'time',story:'বরফের দিকে ঝুলছে → শীত।'},
+  {n:44,k:'秋',r:'あき',uc:'আকি',bn:'শরৎকাল',rad:'日',cat:'time',story:'আগুন + ধান → ফসল কাটার মৌসুম।'},
+  // ─ 月
+  {n:5,k:'月',r:'つき',uc:'ৎসুকি',bn:'মাস/চাঁদ',rad:'月',cat:'time',story:'অর্ধচন্দ্র আকার = চাঁদ।'},
+  {n:139,k:'月曜日',r:'げつようび',uc:'গেৎসুয়োবি',bn:'সোমবার',rad:'月',cat:'time',story:'月 (চাঁদ) + 曜 (দিন) = চাঁদের দিন।'},
+  {n:161,k:'一月',r:'いちがつ',uc:'ইচিগাৎসু',bn:'জানুয়ারি',rad:'月',cat:'time',story:'এক মাস = প্রথম মাস।'},
+  // ─ 田
+  {n:3,k:'田',r:'た',uc:'তা',bn:'ধানক্ষেত',rad:'田',cat:'nature',story:'জমি চারভাগে ভাগ = ধানক্ষেত।'},
+  {n:34,k:'男',r:'おとこ',uc:'ওতোকো',bn:'পুরুষ',rad:'田',cat:'people',story:'田 (জমি) + 力 (শক্তি) = জমিতে কাজ করা পুরুষ।'},
+  // ─ 人
+  {n:31,k:'人',r:'ひと',uc:'হিতো',bn:'মানুষ',rad:'人',cat:'people',story:'দুটো পা রেখা = মানুষ হাঁটছে।'},
+  {n:57,k:'友',r:'ともだち',uc:'তোমোদাচি',bn:'বন্ধু',rad:'人',cat:'people',story:'দুটো হাত একসাথে = বন্ধু।'},
+  {n:50,k:'名',r:'なまえ',uc:'নামাএ',bn:'নাম',rad:'人',cat:'people',story:'সন্ধ্যায় নাম ডাকো।'},
+  {n:138,k:'私',r:'わたし',uc:'ওয়াতাশি',bn:'আমি',rad:'人',cat:'people',story:'আমার নিজের ধান।'},
+  {n:160,k:'一人',r:'ひとり',uc:'হিতোরি',bn:'একজন',rad:'人',cat:'people',story:'一 (এক) + 人 (মানুষ) = একজন।'},
+  {n:131,k:'男の子',r:'おとこのこ',uc:'ওতোকো নো কো',bn:'বালক',rad:'人',cat:'people',story:'男 (পুরুষ) + 子 (শিশু) = ছোট ছেলে।'},
+  {n:100,k:'今',r:'いま',uc:'ইমা',bn:'এখন',rad:'人',cat:'time',story:'মানুষ এখনই এখানে।'},
+  {n:60,k:'何',r:'なに',uc:'নানি',bn:'কি?',rad:'人',cat:'verb',story:'মানুষ + সম্ভব = কী সম্ষব?'},
+  {n:119,k:'後',r:'あとで',uc:'আতোদে',bn:'পরে',rad:'人',cat:'time',story:'মানুষ পেছনে = পরে।'},
+  {n:53,k:'先',r:'さき',uc:'সাকি',bn:'আগে/ভবিষ্যৎ',rad:'人',cat:'time',story:'মানুষ আগে আছে।'},
+  // ─ 口
+  {n:36,k:'口',r:'くち',uc:'কুচি',bn:'মুখ',rad:'口',cat:'body',story:'চারকোণা বাক্স = খোলা মুখ।'},
+  {n:90,k:'言',r:'いいます',uc:'ইইমাস',bn:'বলা',rad:'言',cat:'verb',story:'মুখ থেকে কথা বের হচ্ছে।'},
+  {n:91,k:'話',r:'はなします',uc:'হানাশিমাস',bn:'কথা বলা',rad:'言',cat:'verb',story:'言 (কথা) + জিহ্বা = কথা বলা।'},
+  {n:92,k:'読',r:'よみます',uc:'ইয়োমিমাস',bn:'পড়া',rad:'言',cat:'verb',story:'বাক্য পড়া।'},
+  // ─ 耳
+  {n:37,k:'耳',r:'みみ',uc:'মিমি',bn:'কান',rad:'耳',cat:'body',story:'কানের আকৃতি।'},
+  {n:94,k:'聞',r:'ききます',uc:'কিকিমাস',bn:'শোনা',rad:'耳',cat:'verb',story:'耳 (কান) + 門 (দরজা) = দরজায় কান লাগিয়ে শোনো।'},
+  // ─ 手
+  {n:38,k:'手',r:'て',uc:'তে',bn:'হাত',rad:'手',cat:'body',story:'পাঁচ আঙুল আঁকলে 手 হয়।'},
+  {n:88,k:'書',r:'かきます',uc:'কাকিমাস',bn:'লেখা',rad:'手',cat:'verb',story:'হাতে কলম ধরা।'},
+  {n:95,k:'買',r:'かいます',uc:'কাইমাস',bn:'কেনা',rad:'手',cat:'verb',story:'টাকা দিয়ে কেনা।'},
+  {n:68,k:'作',r:'つくります',uc:'ৎসুকুরিমাস',bn:'তৈরি করা',rad:'手',cat:'verb',story:'মানুষ + কাজ = তৈরি করা।'},
+  // ─ 目
+  {n:35,k:'目',r:'め',uc:'মে',bn:'চোখ',rad:'目',cat:'body',story:'ডিম্বাকার চোখ = 目।'},
+  {n:83,k:'見',r:'みます',uc:'মিমাস',bn:'দেখা',rad:'目',cat:'verb',story:'目 (চোখ) + পা = চোখ দিয়ে দেখা।'},
+  // ─ 足
+  {n:39,k:'足',r:'あし',uc:'আশি',bn:'পা',rad:'足',cat:'body',story:'উপরে হাঁটু, নিচে পায়ের পাতা।'},
+  {n:81,k:'行',r:'いきます',uc:'ইকিমাস',bn:'যাওয়া',rad:'足',cat:'verb',story:'পা দিয়ে হাঁটো = যাওয়া।'},
+  {n:82,k:'来',r:'きます',uc:'কিমাস',bn:'আসা',rad:'足',cat:'verb',story:'পায়ে আসছে → আসা।'},
+  {n:87,k:'立',r:'たちます',uc:'তাচিমাস',bn:'দাঁড়ানো',rad:'足',cat:'verb',story:'মাটিতে দাঁড়িয়ে।'},
+  {n:84,k:'入',r:'はいります',uc:'হাইরিমাস',bn:'প্রবেশ করা',rad:'足',cat:'verb',story:'V আকার = ভেতরে ঢোকা।'},
+  {n:85,k:'出',r:'でます',uc:'দেমাস',bn:'বের হওয়া',rad:'山',cat:'verb',story:'পাহাড় থেকে দুটো পা বের হচ্ছে।'},
+  // ─ 女/子
+  {n:33,k:'女',r:'おんな',uc:'ওন্না',bn:'নারী',rad:'女',cat:'people',story:'বসে থাকা নারীর আকার।'},
+  {n:52,k:'母',r:'はは',uc:'হাহা',bn:'মা',rad:'女',cat:'people',story:'女 + দুটো বিন্দু (স্তন) = মা।'},
+  {n:132,k:'女の子',r:'おんなのこ',uc:'ওন্না নো কো',bn:'বালিকা',rad:'女',cat:'people',story:'女 (নারী) + 子 (শিশু) = ছোট মেয়ে।'},
+  {n:32,k:'子',r:'こ',uc:'কো',bn:'শিশু',rad:'子',cat:'people',story:'শিশু দুই হাত ছড়িয়ে।'},
+  {n:51,k:'父',r:'ちち',uc:'চিচি',bn:'বাবা',rad:'人',cat:'people',story:'দুটো হাত উপরে = বাবা কাজ করছেন।'},
+  {n:55,k:'学',r:'まなびます',uc:'মানাবিমাস',bn:'পড়ালেখা',rad:'子',cat:'verb',story:'শিশু স্কুলে পড়ছে।'},
+  {n:54,k:'生',r:'うまれます',uc:'উমারেমাস',bn:'জন্ম/বেঁচে থাকা',rad:'子',cat:'verb',story:'মাটি থেকে গাছ বের হচ্ছে = জন্ম।'},
+  // ─ 大
+  {n:71,k:'大',r:'おおきい',uc:'ওওকি',bn:'বড়',rad:'大',cat:'color',story:'মানুষ দুই হাত-পা ছড়িয়ে = বড়।'},
+  {n:72,k:'小',r:'ちいさい',uc:'চিইসাই',bn:'ছোট',rad:'大',cat:'color',story:'মাঝে একটা বিন্দু = ছোট।'},
+  {n:110,k:'天',r:'てん',uc:'তেন',bn:'আকাশ/স্বর্গ',rad:'大',cat:'nature',story:'大 উপরে একটা রেখা = মাথার উপরে আকাশ।'},
+  {n:136,k:'天気',r:'てんき',uc:'তেনকি',bn:'আবহাওয়া',rad:'大',cat:'compound',story:'天 (আকাশ) + 気 (বাতাস) = আবহাওয়া।'},
+  // ─ 金
+  {n:9,k:'金',r:'きん',uc:'কিন',bn:'স্বর্ণ/টাকা',rad:'金',cat:'nature',story:'মাটি থেকে খোঁড়া ধাতু।'},
+  {n:24,k:'円',r:'えん',uc:'এন',bn:'ইয়েন',rad:'金',cat:'number',story:'গোলাকার মুদ্রা।'},
+  {n:166,k:'お金',r:'おかね',uc:'ওকানে',bn:'টাকা',rad:'金',cat:'compound',story:'金 (ধাতু) = টাকা।'},
+  {n:143,k:'金曜日',r:'きんようび',uc:'কিনয়োবি',bn:'শুক্রবার',rad:'金',cat:'time',story:'金 (স্বর্ণ) + 曜 = সোনার দিন।'},
+  // ─ 土
+  {n:10,k:'土',r:'つち',uc:'ৎসুচি',bn:'মাটি',rad:'土',cat:'nature',story:'মাটির স্তূপ = 土।'},
+  {n:144,k:'土曜日',r:'どようび',uc:'দোয়োবি',bn:'শনিবার',rad:'土',cat:'time',story:'土 (মাটি) + 曜 = মাটির দিন।'},
+  // ─ 一 numbers
+  {n:11,k:'一',r:'いち',uc:'ইচি',bn:'১',rad:'一',cat:'number',story:'একটি আনুভূমিক রেখা = এক।'},
+  {n:12,k:'二',r:'に',uc:'নি',bn:'২',rad:'一',cat:'number',story:'দুটো রেখা = দুই।'},
+  {n:13,k:'三',r:'さん',uc:'সান',bn:'৩',rad:'一',cat:'number',story:'তিনটি রেখা = তিন।'},
+  {n:14,k:'四',r:'よん・し',uc:'ইয়ন/শি',bn:'৪',rad:'口',cat:'number',story:'চার কোণের ভেতরে দুই রেখা।'},
+  {n:15,k:'五',r:'ご',uc:'গো',bn:'৫',rad:'一',cat:'number',story:'পাঁচ আঙুলের প্রতীক।'},
+  {n:16,k:'六',r:'ろく',uc:'রোকু',bn:'৬',rad:'八',cat:'number',story:'উপরে ছাদ, নিচে দুই পা = ছয়।'},
+  {n:17,k:'七',r:'なな・しち',uc:'নানা/শিচি',bn:'৭',rad:'一',cat:'number',story:'সংখ্যার আকৃতি।'},
+  {n:18,k:'八',r:'はち',uc:'হাচি',bn:'৮',rad:'八',cat:'number',story:'দুই দিকে ছড়ানো = আট।'},
+  {n:19,k:'九',r:'きゅう・く',uc:'কিউ/কু',bn:'৯',rad:'一',cat:'number',story:'হাতের ক্রোস = নয়।'},
+  {n:20,k:'十',r:'じゅう',uc:'জু',bn:'১০',rad:'一',cat:'number',story:'দুই রেখা ক্রস = দশ।'},
+  {n:21,k:'百',r:'ひゃく',uc:'হ্যাকু',bn:'১০০',rad:'白',cat:'number',story:'白 (সাদা) + 一 = একশো।'},
+  {n:22,k:'千',r:'せん',uc:'সেন',bn:'১০০০',rad:'一',cat:'number',story:'দশ উপরে একটা রেখা = হাজার।'},
+  {n:23,k:'万',r:'まん',uc:'মান',bn:'১০,০০০',rad:'一',cat:'number',story:'দশ হাজার।'},
+  {n:29,k:'半',r:'はん',uc:'হান',bn:'অর্ধেক',rad:'一',cat:'number',story:'দশ দুই ভাগে = অর্ধেক।'},
+  {n:30,k:'分',r:'ふん・ぷん',uc:'ফুন/পুন',bn:'মিনিট',rad:'一',cat:'time',story:'ছুরি দিয়ে ভাগ = মিনিট।'},
+  {n:156,k:'半分',r:'はんぶん',uc:'হানবুন',bn:'৩০ মিনিট/অর্ধেক',rad:'一',cat:'number',story:'半 (অর্ধেক) + 分 (ভাগ)।'},
+  {n:158,k:'一回',r:'いっかい',uc:'ইক্কাই',bn:'একবার',rad:'一',cat:'number',story:'一 (এক) + 回 (বার) = একবার।'},
+  {n:159,k:'一つ',r:'ひとつ',uc:'হিতোৎসু',bn:'একটি জিনিস',rad:'一',cat:'number',story:'একটি জিনিস গণনা।'},
+  // ─ Direction
+  {n:26,k:'上',r:'うえ',uc:'উয়ে',bn:'উপরে',rad:'一',cat:'direction',story:'রেখার উপরে আরেকটি = উপর।'},
+  {n:27,k:'下',r:'した',uc:'শিতা',bn:'নিচে',rad:'一',cat:'direction',story:'রেখার নিচে আরেকটি = নিচ।'},
+  {n:28,k:'中',r:'なか',uc:'নাকা',bn:'মাঝে',rad:'口',cat:'direction',story:'বাক্সের মাঝে একটি রেখা = ভেতরে।'},
+  {n:93,k:'間',r:'あいだ',uc:'আইদা',bn:'মাঝখানে',rad:'門',cat:'direction',story:'門 (দরজা) দিয়ে সূর্য উঁকি = মাঝখান।'},
+  {n:46,k:'東',r:'ひがし',uc:'হিগাশি',bn:'পূর্ব',rad:'木',cat:'direction',story:'গাছের মাঝে সূর্য = পূর্বে সূর্য উঠছে।'},
+  {n:47,k:'西',r:'にし',uc:'নিশি',bn:'পশ্চিম',rad:'一',cat:'direction',story:'পাখি বাসায় ফেরে পশ্চিমে।'},
+  {n:48,k:'北',r:'きた',uc:'কিতা',bn:'উত্তর',rad:'人',cat:'direction',story:'দুই মানুষ পিঠ ঘুরিয়ে = উত্তর।'},
+  {n:49,k:'南',r:'みなみ',uc:'মিনামি',bn:'দক্ষিণ',rad:'一',cat:'direction',story:'গাছ দক্ষিণে বাড়ে।'},
+  {n:112,k:'右',r:'みぎ',uc:'মিগি',bn:'ডান',rad:'口',cat:'direction',story:'মুখ + হাত = ডান হাতে খাও।'},
+  {n:113,k:'左',r:'ひだり',uc:'হিদারি',bn:'বাম',rad:'手',cat:'direction',story:'হাত + কাজ = বাম হাত।'},
+  {n:115,k:'前',r:'まえ',uc:'মায়ে',bn:'সামনে',rad:'一',cat:'direction',story:'ছুরি সামনে আছে।'},
+  {n:117,k:'外',r:'そと',uc:'সোতো',bn:'বাইরে',rad:'一',cat:'direction',story:'সন্ধ্যায় বাইরে যাওয়া।'},
+  {n:155,k:'出口',r:'でぐち',uc:'দেগুচি',bn:'বাহির দরজা',rad:'山',cat:'direction',story:'出 (বের) + 口 (দরজা) = বের হওয়ার দরজা।'},
+  // ─ Colors/adj
+  {n:61,k:'白',r:'しろい',uc:'শিরোই',bn:'সাদা',rad:'白',cat:'color',story:'সূর্যের আলো উপর থেকে = সাদা।'},
+  {n:62,k:'黒',r:'くろい',uc:'কুরোই',bn:'কালো',rad:'火',cat:'color',story:'আগুনের কালো ধোঁয়া।'},
+  {n:63,k:'赤',r:'あかい',uc:'আকাই',bn:'লাল',rad:'大',cat:'color',story:'বড় আগুন = লাল।'},
+  {n:64,k:'青',r:'あおい',uc:'আওই',bn:'নীল',rad:'水',cat:'color',story:'পানি + চাঁদ = নীল।'},
+  {n:74,k:'高',r:'たかい',uc:'তাকাই',bn:'উঁচু/দাম বেশি',rad:'高',cat:'color',story:'উঁচু টাওয়ারের মতো আকার।'},
+  {n:76,k:'古',r:'ふるい',uc:'ফুরুই',bn:'পুরনো',rad:'口',cat:'color',story:'দশ প্রজন্ম ধরে।'},
+  {n:77,k:'安',r:'やすい',uc:'ইয়াসুই',bn:'সস্তা/নিরাপদ',rad:'女',cat:'color',story:'ঘরের নিচে নারী = নিরাপদ।'},
+  {n:78,k:'長',r:'ながい',uc:'নাগাই',bn:'লম্বা',rad:'長',cat:'color',story:'লম্বা চুলের মানুষ।'},
+  {n:79,k:'少',r:'すくない',uc:'সুকুনাই',bn:'অল্প/কম',rad:'小',cat:'color',story:'ছোট + একটা কাটা = আরো কম।'},
+  {n:80,k:'多',r:'おおい',uc:'ওওই',bn:'অনেক',rad:'一',cat:'color',story:'দুটো চাঁদ = অনেক।'},
+  {n:127,k:'同',r:'おなじ',uc:'ওনাজি',bn:'একই',rad:'口',cat:'color',story:'একই মুখ = একই।'},
+  {n:45,k:'広',r:'ひろい',uc:'হিরোই',bn:'প্রশস্ত',rad:'广',cat:'color',story:'ছাদ নিচে প্রশস্ত ঘর।'},
+  {n:116,k:'背',r:'せ',uc:'সে',bn:'উচ্চতা',rad:'人',cat:'body',story:'পিঠের উচ্চতা।'},
+  // ─ Time compounds
+  {n:98,k:'週',r:'しゅう',uc:'শু',bn:'সপ্তাহ',rad:'一',cat:'time',story:'সাত দিন ঘুরে ফিরে।'},
+  {n:59,k:'毎',r:'まい',uc:'মাই',bn:'প্রতি',rad:'女',cat:'time',story:'মা প্রতিদিন যত্ন করেন।'},
+  {n:130,k:'毎週',r:'まいしゅう',uc:'মাইশু',bn:'প্রতি সপ্তাহ',rad:'女',cat:'time',story:'毎 (প্রতি) + 週 (সপ্তাহ)।'},
+  {n:147,k:'毎月',r:'まいつき',uc:'মাইৎসুকি',bn:'প্রতি মাস',rad:'女',cat:'time',story:'毎 (প্রতি) + 月 (মাস)।'},
+  {n:118,k:'午前',r:'ごぜん',uc:'গোজেন',bn:'সকাল (AM)',rad:'日',cat:'time',story:'দুপুরের আগে = সকাল।'},
+  {n:133,k:'午後',r:'ごご',uc:'গোগো',bn:'বিকাল (PM)',rad:'日',cat:'time',story:'দুপুরের পরে = বিকাল।'},
+  {n:150,k:'先週',r:'せんしゅう',uc:'সেনশু',bn:'গত সপ্তাহ',rad:'人',cat:'time',story:'আগে + সপ্তাহ।'},
+  {n:151,k:'来週',r:'らいしゅう',uc:'রাইশু',bn:'আগামী সপ্তাহ',rad:'足',cat:'time',story:'আসা + সপ্তাহ।'},
+  {n:152,k:'先月',r:'せんげつ',uc:'সেনগেৎসু',bn:'গত মাস',rad:'人',cat:'time',story:'আগে + মাস।'},
+  {n:153,k:'来月',r:'らいげつ',uc:'রাইগেৎসু',bn:'আগামী মাস',rad:'足',cat:'time',story:'আসা + মাস।'},
+  {n:154,k:'来年',r:'らいねん',uc:'রাইনেন',bn:'আগামী বছর',rad:'足',cat:'time',story:'আসা + বছর।'},
+  {n:164,k:'一時間',r:'いちじかん',uc:'ইচিজিকান',bn:'এক ঘণ্টা',rad:'日',cat:'time',story:'এক + সময় + মাঝ।'},
+  // ─ Days
+  {n:140,k:'火曜日',r:'かようび',uc:'কায়োবি',bn:'মঙ্গলবার',rad:'火',cat:'time',story:'আগুনের দিন।'},
+  {n:141,k:'水曜日',r:'すいようび',uc:'সুইয়োবি',bn:'বুধবার',rad:'水',cat:'time',story:'পানির দিন।'},
+  {n:142,k:'木曜日',r:'もくようび',uc:'মোকুয়োবি',bn:'বৃহস্পতিবার',rad:'木',cat:'time',story:'গাছের দিন।'},
+  {n:145,k:'日曜日',r:'にちようび',uc:'নিচিয়োবি',bn:'রবিবার',rad:'日',cat:'time',story:'সূর্যের দিন।'},
+  {n:146,k:'何曜日',r:'なんようび',uc:'নান্যোবি',bn:'কি বার?',rad:'人',cat:'time',story:'কোন বার?'},
+  // ─ Compound words
+  {n:56,k:'学校',r:'がっこう',uc:'গাক্কো',bn:'স্কুল',rad:'子',cat:'compound',story:'পড়া + মিলনস্থল = স্কুল।'},
+  {n:120,k:'学生',r:'がくせい',uc:'গাকুসেই',bn:'ছাত্রছাত্রী',rad:'子',cat:'compound',story:'পড়া + জীবন = ছাত্র।'},
+  {n:121,k:'先生',r:'せんせい',uc:'সেনসেই',bn:'শিক্ষক',rad:'人',cat:'compound',story:'আগে + জন্ম = শিক্ষক।'},
+  {n:122,k:'大学',r:'だいがく',uc:'দাইগাকু',bn:'বিশ্ববিদ্যালয়',rad:'大',cat:'compound',story:'বড় + পড়া।'},
+  {n:123,k:'世界',r:'せかい',uc:'সেকাই',bn:'পৃথিবী',rad:'一',cat:'compound',story:'প্রজন্ম + সীমানা = পৃথিবী।'},
+  {n:124,k:'新聞',r:'しんぶん',uc:'শিনবুন',bn:'খবরের কাগজ',rad:'木',cat:'compound',story:'নতুন + শোনা = খবর।'},
+  {n:125,k:'電話',r:'でんわ',uc:'দেনওয়া',bn:'টেলিফোন',rad:'雨',cat:'compound',story:'বিদ্যুৎ + কথা = ফোন।'},
+  {n:128,k:'英語',r:'えいご',uc:'এইগো',bn:'ইংরেজি',rad:'言',cat:'compound',story:'ইংল্যান্ড + ভাষা।'},
+  {n:134,k:'日本語',r:'にほんご',uc:'নিহোন্গো',bn:'জাপানি ভাষা',rad:'日',cat:'compound',story:'জাপান + ভাষা।'},
+  {n:99,k:'道',r:'みち',uc:'মিচি',bn:'রাস্তা',rad:'一',cat:'compound',story:'মাথা উঁচু করে রাস্তায় হাঁটো।'},
+  {n:70,k:'門',r:'もん',uc:'মোন',bn:'ফটক/দরজা',rad:'門',cat:'compound',story:'দুটো পাল্লার দরজা।'},
+  {n:104,k:'駅',r:'えき',uc:'একি',bn:'স্টেশন',rad:'馬',cat:'compound',story:'ঘোড়ার গাড়ির স্টেশন।'},
+  {n:102,k:'会社',r:'かいしゃ',uc:'কাইশা',bn:'কোম্পানি',rad:'人',cat:'compound',story:'মিলন + সংগঠন।'},
+  {n:103,k:'店',r:'みせ',uc:'মিসে',bn:'দোকান',rad:'广',cat:'compound',story:'ছাদ নিচে দোকান।'},
+  {n:106,k:'国',r:'くに',uc:'কুনি',bn:'দেশ',rad:'口',cat:'compound',story:'চারদিক ভেতরে রাজা = দেশ।'},
+  {n:108,k:'電',r:'でんき',uc:'দেনকি',bn:'বিদ্যুৎ',rad:'雨',cat:'compound',story:'বৃষ্টির ঝড়ের বজ্রপাত।'},
+  {n:148,k:'電車',r:'でんしゃ',uc:'দেনশা',bn:'ট্রেন',rad:'雨',cat:'compound',story:'বিদ্যুৎ + গাড়ি = ট্রেন।'},
+  {n:101,k:'会',r:'あいます',uc:'আইমাস',bn:'দেখা করা',rad:'人',cat:'verb',story:'মানুষ মিলিত = দেখা।'},
+  {n:109,k:'始',r:'はじめます',uc:'হাজিমেমাস',bn:'শুরু করা',rad:'女',cat:'verb',story:'শুরু।'},
+  {n:135,k:'気',r:'き',uc:'কি',bn:'অনুভব/আত্মা',rad:'一',cat:'compound',story:'বাষ্প উঠছে = অনুভব।'},
+  {n:89,k:'飲',r:'のみます',uc:'নোমিমাস',bn:'পান করা',rad:'食',cat:'verb',story:'হাঁ করে পান করা।'},
+  {n:86,k:'食',r:'たべます',uc:'তাবেমাস',bn:'খাওয়া',rad:'食',cat:'verb',story:'ভাতের বাটি = খাওয়া।'},
+  {n:40,k:'力',r:'ちから',uc:'চিকারা',bn:'শক্তি',rad:'力',cat:'nature',story:'পেশীর আকার = শক্তি।'},
+  {n:69,k:'車',r:'くるま',uc:'কুরুমা',bn:'গাড়ি',rad:'車',cat:'compound',story:'চাকার উপর থেকে দেখলে = গাড়ি।'},
+  {n:157,k:'一本',r:'いっぽん',uc:'ইপ্পোন',bn:'একটি (লম্বা জিনিস)',rad:'木',cat:'compound',story:'এক + গাছ = একটা পেন্সিল।'},
+  {n:165,k:'三足',r:'さんぞく',uc:'সানজোকু',bn:'তিন জোড়া মোজা',rad:'足',cat:'compound',story:'তিন + পা।'},
+  {n:137,k:'何年',r:'なんねん',uc:'নান্নেন',bn:'কত বছর?',rad:'人',cat:'time',story:'কত + বছর।'},
+  {n:162,k:'一百',r:'いちひゃく',uc:'ইচিহ্যাকু',bn:'একশো',rad:'一',cat:'number',story:'এক শত।'},
+  {n:163,k:'一万',r:'いちまん',uc:'ইচিমান',bn:'দশ হাজার',rad:'一',cat:'number',story:'এক মান।'},
+];
+
+// dedupe by k
+const seen = new Set();
+const ALL = KD.filter(d => { const key = d.k; if(seen.has(key)) return false; seen.add(key); return true; });
+
+// ══ State ══
+let mode = 'radical';
+let activeCat = 'all';
+let activeRad = 'all';
+let searchVal = '';
+let filterOpen = false;
+let qType = 'bn';
+let qCorrect = 0, qTotal = 0;
+let quizPool = [], qIdx = 0;
+let writeIdx = 0;
+let writePool = [];
+let deferredPrompt = null;
+let guideVisible = true;
+
+// ══ PWA Install ══
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBtn').style.display = 'flex';
+});
+function installApp(){
+  if(!deferredPrompt) { showToast('হোম স্ক্রিনে Add করুন (Share → Add to Home Screen)'); return; }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(r => {
+    if(r.outcome==='accepted') showToast('✅ ইনস্টল সফল!');
+    deferredPrompt = null;
+    document.getElementById('installBtn').style.display = 'none';
+  });
+}
+
+// ══ Service Worker ══
+// SW registered above
+
+// ══ FILTER ══
+function getFiltered(){
+  return ALL.filter(d => {
+    if(activeCat !== 'all' && d.cat !== activeCat) return false;
+    if(activeRad !== 'all' && d.rad !== activeRad) return false;
+    const q = searchVal.toLowerCase();
+    if(q && !d.k.includes(q) && !d.r.includes(q) && !d.bn.includes(q) && !d.uc.includes(q) && !d.rad.includes(q)) return false;
+    return true;
+  });
+}
+
+function toggleFilter(){
+  filterOpen = !filterOpen;
+  document.getElementById('filterDrawer').classList.toggle('open', filterOpen);
+  document.getElementById('filterToggle').classList.toggle('on', filterOpen);
+}
+function setCat(cat, btn){
+  activeCat = cat;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+function setRad(rad, btn){
+  activeRad = rad;
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+// ══ BUILD RADICAL RIBBON ══
+function buildRibbon(){
+  const ribbon = document.getElementById('radRibbon');
+  const rads = [...new Set(ALL.map(d=>d.rad))];
+  rads.forEach(rad => {
+    const btn = document.createElement('button');
+    btn.className = 'rtab';
+    const meta = RAD_META[rad] || {};
+    btn.innerHTML = `${rad} <small>${meta.bn||''}</small>`;
+    btn.onclick = () => setRad(rad, btn);
+    ribbon.appendChild(btn);
+  });
+}
+
+// ══ STATS ══
+function updateStats(data){
+  document.getElementById('stShown').textContent = data.length;
+  document.getElementById('stGroups').textContent = new Set(data.map(d=>d.rad)).size;
+  document.getElementById('stScore').textContent = qCorrect;
+}
+
+// ══ MODE SWITCH ══
+function setMode(m, btn){
+  mode = m;
+  document.querySelectorAll('.mnav').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['radical','flash','list','quiz','write'].forEach(v => {
+    const el = document.getElementById(v+'-view');
+    if(el) el.style.display = 'none';
+  });
+  const radRibbon = document.getElementById('radRibbon');
+  const statsBar = document.getElementById('statsBar');
+  radRibbon.style.display = (m==='quiz'||m==='write') ? 'none' : 'flex';
+  statsBar.style.display = 'flex';
+  render();
+}
+
+function render(){
+  const data = getFiltered();
+  updateStats(data);
+  if(mode==='radical') renderRadical(data);
+  else if(mode==='flash') renderFlash(data);
+  else if(mode==='list') renderList(data);
+  else if(mode==='quiz') renderQuizArea(data);
+  else if(mode==='write') renderWrite(data);
+}
+
+// ══════════════════════════
+// RADICAL VIEW
+// ══════════════════════════
+function renderRadical(data){
+  const view = document.getElementById('radical-view');
+  view.style.display = 'block';
+  if(!data.length){ view.innerHTML='<div class="empty">কোনো কাঞ্জি পাওয়া যায়নি 😔</div>'; return; }
+  const groups = {};
+  data.forEach(d => { if(!groups[d.rad]) groups[d.rad]=[]; groups[d.rad].push(d); });
+  view.innerHTML = Object.entries(groups).map(([rad, items], gi) => {
+    const meta = RAD_META[rad] || {};
+    const color = meta.color || '#555';
+    const cards = items.map(d => `
+      <div class="rcard" onclick="openDetail(${d.n})">
+        <div class="rc-rad" style="background:${color}">${rad}</div>
+        <div class="rc-k">${d.k}</div>
+        <div class="rc-r">${d.r}</div>
+        <div class="rc-bn">${d.bn}</div>
+        <div class="rc-uc">উচ্চারণ: ${d.uc}</div>
+        <div class="rc-story">${d.story}</div>
+      </div>`).join('');
+    const open = gi===0 ? 'open' : '';
+    return `<div class="rad-section">
+      <div class="rad-header ${open}" onclick="toggleGroup(this)" style="border-left-color:${color}">
+        <div class="rad-icon" style="color:${color}">${rad}</div>
+        <div class="rad-info">
+          <div class="rad-title">${rad} (${meta.name||''})</div>
+          <div class="rad-sub">${meta.bn||''} — এই অংশটি মূল</div>
+        </div>
+        <div class="rad-count">${items.length}টি</div>
+        <div class="rad-chevron">▶</div>
+      </div>
+      <div class="rad-cards ${open}">${cards}</div>
+    </div>`;
+  }).join('');
+}
+function toggleGroup(header){
+  header.classList.toggle('open');
+  header.nextElementSibling.classList.toggle('open');
+}
+function openDetail(n){ showToast('✅ ' + (ALL.find(d=>d.n===n)||{}).bn + ' — মনে রাখুন!'); }
+
+// ══════════════════════════
+// FLASHCARD VIEW
+// ══════════════════════════
+function renderFlash(data){
+  const view = document.getElementById('flash-view');
+  view.style.display = 'grid';
+  view.style.gridTemplateColumns = 'repeat(auto-fill,minmax(170px,1fr))';
+  view.style.gap = '.8rem';
+  view.style.padding = '.9rem';
+  if(!data.length){ view.innerHTML='<div class="empty">কোনো কাঞ্জি পাওয়া যায়নি 😔</div>'; return; }
+  view.innerHTML = data.map(d => {
+    const color = (RAD_META[d.rad]||{}).color||'#555';
+    return `<div class="fcw"><div class="fcard" onclick="this.classList.toggle('flipped')">
+      <div class="ff">
+        <div class="ff-top">
+          <div class="rad-pip" style="background:${color}">${d.rad}</div>
+          <div class="cat-pip">${catLabel(d.cat)}</div>
+        </div>
+        <div class="fk">${d.k}</div>
+        <div class="fr">${d.r}</div>
+        <div class="fhint">👆 ট্যাপ করুন</div>
+      </div>
+      <div class="fb">
+        <div class="fb-k">${d.k}</div>
+        <div class="fb-r">${d.r}</div>
+        <div class="fb-bn">${d.bn}</div>
+        <div class="fb-uc">🔊 ${d.uc}</div>
+        <div class="fb-st">${d.story}</div>
+      </div>
+    </div></div>`;
+  }).join('');
+}
+
+// ══════════════════════════
+// LIST VIEW
+// ══════════════════════════
+function renderList(data){
+  const view = document.getElementById('list-view');
+  view.style.display = 'block';
+  if(!data.length){ view.innerHTML='<div class="empty">কোনো কাঞ্জি পাওয়া যায়নি 😔</div>'; return; }
+  const groups = {};
+  data.forEach(d => { if(!groups[d.rad]) groups[d.rad]=[]; groups[d.rad].push(d); });
+  view.innerHTML = Object.entries(groups).map(([rad, items]) => {
+    const meta = RAD_META[rad]||{};
+    const color = meta.color||'#555';
+    const rows = items.map(d => `
+      <div class="lrow" style="border-left-color:${color}">
+        <div class="lnum">${d.n}</div>
+        <div class="lk" style="color:${color}">${d.k}</div>
+        <div class="lr2">${d.r}</div>
+        <div class="lbn">${d.bn}</div>
+        <div class="luc">🔊 ${d.uc}</div>
+      </div>`).join('');
+    return `<div class="lgroup">
+      <div class="lgh">
+        <div class="lgh-rad" style="color:${color}">${rad}</div>
+        <div class="lgh-info">
+          <div class="lgh-n">${rad} — ${meta.bn||''}</div>
+          <div class="lgh-bn">${meta.name||''}</div>
+        </div>
+        <div class="lgh-cnt">${items.length}টি</div>
+      </div>${rows}
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════
+// QUIZ VIEW
+// ══════════════════════════
+function renderQuizArea(data){
+  const view = document.getElementById('quiz-view');
+  view.style.display = 'flex';
+  quizPool = [...data].sort(()=>Math.random()-.5);
+  qIdx = 0;
+  view.innerHTML = `
+    <div class="q-score">সঠিক: <b id="qc">0</b> / মোট: <b id="qt">0</b></div>
+    <div class="qprogress"><div class="qprogress-fill" id="qpf" style="width:0%"></div></div>
+    <div class="q-type-row">
+      <button class="qtbtn on" onclick="setQType('bn',this)">কাঞ্জি → বাংলা</button>
+      <button class="qtbtn" onclick="setQType('kanji',this)">বাংলা → কাঞ্জি</button>
+      <button class="qtbtn" onclick="setQType('reading',this)">কাঞ্জি → পড়া</button>
+    </div>
+    <div class="qcard">
+      <div class="qk" id="qk">—</div>
+      <div class="qhint" id="qhint"></div>
+      <div class="qprompt" id="qprompt">লোড হচ্ছে...</div>
+      <div class="qopts" id="qopts"></div>
+    </div>
+    <button class="qnext" id="qnext" onclick="nextQ()">পরবর্তী →</button>`;
+  showQ();
+}
+function setQType(t,btn){
+  qType=t;
+  document.querySelectorAll('.qtbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  quizPool = [...getFiltered()].sort(()=>Math.random()-.5);
+  qIdx=0; qCorrect=0; qTotal=0;
+  updateQScore();
+  showQ();
+}
+function showQ(){
+  if(!quizPool.length){ document.getElementById('qk').textContent='😔'; document.getElementById('qprompt').textContent='কোনো কাঞ্জি নেই'; return; }
+  if(qIdx>=quizPool.length){
+    document.getElementById('qk').textContent='🎉';
+    document.getElementById('qhint').textContent='';
+    document.getElementById('qprompt').textContent=`শেষ! ${qCorrect}/${qTotal} সঠিক`;
+    document.getElementById('qopts').innerHTML=`<button class="qopt" style="grid-column:1/-1" onclick="restartQuiz()">🔄 আবার খেলুন</button>`;
+    document.getElementById('qnext').style.display='none';
+    return;
+  }
+  const cur = quizPool[qIdx];
+  document.getElementById('qnext').style.display='none';
+  const pct = Math.round((qIdx/quizPool.length)*100);
+  document.getElementById('qpf').style.width = pct+'%';
+  const meta = RAD_META[cur.rad]||{};
+  if(qType==='bn'){
+    document.getElementById('qk').textContent=cur.k;
+    document.getElementById('qhint').textContent=`部首: ${cur.rad} (${meta.bn||cur.rad})`;
+    document.getElementById('qprompt').textContent='বাংলা অর্থ কী?';
+    const opts=makeOpts(cur.bn, ALL.map(x=>x.bn));
+    document.getElementById('qopts').innerHTML=opts.map(o=>
+      `<button class="qopt" onclick="checkQ(this,'${esc(o)}','${esc(cur.bn)}')">${o}</button>`
+    ).join('');
+  } else if(qType==='kanji'){
+    document.getElementById('qk').textContent=cur.bn;
+    document.getElementById('qhint').textContent=`উচ্চারণ: ${cur.uc}`;
+    document.getElementById('qprompt').textContent='কাঞ্জি কোনটি?';
+    const opts=makeOpts(cur.k, ALL.map(x=>x.k));
+    document.getElementById('qopts').innerHTML=opts.map(o=>
+      `<button class="qopt" style="font-family:'Noto Sans JP',sans-serif;font-size:1.5rem" onclick="checkQ(this,'${esc(o)}','${esc(cur.k)}')">${o}</button>`
+    ).join('');
+  } else {
+    document.getElementById('qk').textContent=cur.k;
+    document.getElementById('qhint').textContent=`অর্থ: ${cur.bn}`;
+    document.getElementById('qprompt').textContent='উচ্চারণ (বাংলায়) কী?';
+    const opts=makeOpts(cur.uc, ALL.map(x=>x.uc));
+    document.getElementById('qopts').innerHTML=opts.map(o=>
+      `<button class="qopt" onclick="checkQ(this,'${esc(o)}','${esc(cur.uc)}')">${o}</button>`
+    ).join('');
+  }
+}
+function makeOpts(correct, pool){
+  const opts=[correct];
+  const shuffled=[...new Set(pool.filter(x=>x!==correct))].sort(()=>Math.random()-.5);
+  for(const o of shuffled){ if(opts.length===4) break; opts.push(o); }
+  return opts.sort(()=>Math.random()-.5);
+}
+function checkQ(btn,chosen,correct){
+  if(document.querySelector('.qopt.correct')) return;
+  qTotal++;
+  if(chosen===correct){btn.classList.add('correct');qCorrect++;}
+  else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('.qopt').forEach(b=>{if(b.textContent.trim()===correct) b.classList.add('correct');});
+  }
+  updateQScore();
+  document.getElementById('qnext').style.display='block';
+}
+function nextQ(){qIdx++;showQ();}
+function restartQuiz(){quizPool=[...getFiltered()].sort(()=>Math.random()-.5);qIdx=0;qCorrect=0;qTotal=0;updateQScore();showQ();}
+function updateQScore(){
+  const c=document.getElementById('qc');const t=document.getElementById('qt');
+  if(c)c.textContent=qCorrect; if(t)t.textContent=qTotal;
+  document.getElementById('stScore').textContent=qCorrect;
+}
+
+// ══════════════════════════
+// WRITE VIEW — Canvas Practice
+// ══════════════════════════
+function renderWrite(data){
+  const view = document.getElementById('write-view');
+  view.style.display = 'flex';
+  writePool = data.length ? data : ALL;
+  writeIdx = 0;
+  buildWriteView();
+}
+function buildWriteView(){
+  const view = document.getElementById('write-view');
+  const d = writePool[writeIdx] || ALL[0];
+  const chips = writePool.slice(0,30).map((item,i)=>
+    `<div class="wk-chip ${i===writeIdx?'on':''}" onclick="jumpWrite(${i})">${item.k}</div>`
+  ).join('');
+  view.innerHTML = `
+    <div class="write-selector">
+      <div class="ws-label">কাঞ্জি বেছে নিন:</div>
+      <div class="ws-scroll" id="wchips">${chips}</div>
+    </div>
+    <div class="write-card">
+      <div class="wc-top">
+        <div class="wc-kanji">${d.k}</div>
+        <div class="wc-info">
+          <div class="wc-reading">${d.r}</div>
+          <div class="wc-bn">${d.bn}</div>
+          <div class="wc-uc">🔊 ${d.uc}</div>
+        </div>
+      </div>
+      <div class="wc-story">${d.story}</div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="guide-kanji" id="guideKanji">${d.k}</div>
+        <canvas id="drawCanvas" width="400" height="400"></canvas>
+      </div>
+      <div class="stroke-info" id="strokeInfo">আঙুল দিয়ে কাঞ্জিটি লিখুন</div>
+      <div class="write-btns">
+        <button class="wbtn wbtn-clear" onclick="clearCanvas()">🗑️ মুছুন</button>
+        <button class="wbtn wbtn-guide" onclick="toggleGuide()">👁️ গাইড</button>
+        <button class="wbtn wbtn-next" onclick="nextWrite()">পরবর্তী →</button>
+      </div>
+    </div>`;
+  setupCanvas();
+}
+function jumpWrite(i){ writeIdx=i; buildWriteView(); }
+function nextWrite(){ writeIdx=(writeIdx+1)%writePool.length; buildWriteView(); }
+
+let drawing=false, lastX=0, lastY=0, strokeCount=0;
+function setupCanvas(){
+  const canvas = document.getElementById('drawCanvas');
+  if(!canvas) return;
+  const wrap = document.getElementById('canvasWrap');
+  const size = wrap.offsetWidth || 300;
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = '#1a1a2e';
+  ctx.lineWidth = Math.max(3, size/80);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return [src.clientX-r.left, src.clientY-r.top];
+  }
+  function start(e){ e.preventDefault(); drawing=true; [lastX,lastY]=pos(e); strokeCount++; document.getElementById('strokeInfo').textContent=`✍️ ${strokeCount} স্ট্রোক`; }
+  function move(e){ e.preventDefault(); if(!drawing) return; const [x,y]=pos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(x,y); ctx.stroke(); [lastX,lastY]=[x,y]; }
+  function end(e){ e.preventDefault(); drawing=false; }
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move); canvas.addEventListener('mouseup',end);
+  canvas.addEventListener('touchstart',start,{passive:false}); canvas.addEventListener('touchmove',move,{passive:false}); canvas.addEventListener('touchend',end,{passive:false});
+}
+function clearCanvas(){
+  const canvas=document.getElementById('drawCanvas');
+  if(!canvas) return;
+  canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+  strokeCount=0; document.getElementById('strokeInfo').textContent='আঙুল দিয়ে কাঞ্জিটি লিখুন';
+}
+function toggleGuide(){
+  guideVisible=!guideVisible;
+  const g=document.getElementById('guideKanji');
+  if(g) g.style.opacity=guideVisible?'1':'0';
+  showToast(guideVisible?'👁️ গাইড চালু':'👁️ গাইড বন্ধ');
+}
+
+// ══ Helpers ══
+function catLabel(cat){
+  const m={nature:'প্রকৃতি',number:'সংখ্যা',direction:'দিক',body:'শরীর',people:'মানুষ',time:'সময়',color:'বিশেষণ',verb:'ক্রিয়া',compound:'যৌগিক'};
+  return m[cat]||cat;
+}
+function esc(s){ return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ══ Search ══
+document.getElementById('search').addEventListener('input',e=>{searchVal=e.target.value;render();});
+
+// ══ INIT ══
+buildRibbon();
+render();
+</script>
+<script>
+// Inline SW
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  const sw = `const CACHE = 'n5kanji-v1';
+const ASSETS = ['./index.html', './manifest.json'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+});
+`;
+  const blob = new Blob([sw], {type:'application/javascript'});
+  const url = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(url).catch(()=>{});
+})();
+</script>
+</body>
+</html>
